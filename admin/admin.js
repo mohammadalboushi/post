@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, update, remove, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-import { getAuth, signInWithPopup, signInWithRedirect, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBB_U4C880PW4GxZd8FALv8yBSiP2mNeBY",
@@ -15,8 +15,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
-const myUID = "EFrGJwUdnlZDQ4A7GGIEh2VgoyK2";
+// حط الـ UID الجديد تبع الإيميل اللي عملته بالفايربيس هون بدال القديم
+const myUID = "XQNh7Llez2fVw56twSwxS32T9hI2"; 
 
 let allPosts = {};
 let editingPostId = null;
@@ -168,12 +168,17 @@ onAuthStateChanged(auth, (user) => {
 });
 
 document.getElementById('loginBtn').onclick = () => {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value;
     const btn = document.getElementById('loginBtn');
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري فتح نافذة جوجل...';
     
-    signInWithPopup(auth, provider).catch(error => {
+    if(!email || !pass) return alert("اكتب الإيميل وكلمة السر بالأول!");
+
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الدخول...';
+    
+    signInWithEmailAndPassword(auth, email, pass).catch(error => {
         alert("صار خطأ بتسجيل الدخول: " + error.message);
-        btn.innerHTML = 'متابعة مع Google';
+        btn.innerHTML = 'تسجيل الدخول';
     });
 };
 
