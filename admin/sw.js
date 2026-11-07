@@ -1,4 +1,4 @@
-const CACHE_NAME = 'admin-cache-v672';
+const CACHE_NAME = 'admin-cache-v673';
 
 // تم تحديث قائمة الملفات لتشمل التقسيم الجديد
 const urlsToCache = [
