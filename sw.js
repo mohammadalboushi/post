@@ -1,17 +1,17 @@
-const CACHE_NAME = 'visitor-cache-v671';
+const CACHE_NAME = 'admin-cache-v675';
 
-// قائمة الملفات اللي رح تتخزن بتطبيق الزوار
+// تم تحديث قائمة الملفات لتشمل التقسيم الجديد
 const urlsToCache = [
   './index.html',
-  './style.css',
-  './main.js',
-  './manifest.json',
+  './admin.css',
+  './admin.js',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './pwa.json'
 ];
 
 self.addEventListener('install', event => {
-  self.skipWaiting();
+  self.skipWaiting(); 
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
       return cache.addAll(urlsToCache);
@@ -24,7 +24,6 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          // مسح أي كاش قديم للزوار لحتى ياخدوا التحديث الجديد
           if (cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
